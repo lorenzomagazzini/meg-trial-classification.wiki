@@ -1,4 +1,4 @@
-The *classification* directory contains functions used to train and test a linear SVM classifier on single-trial features extracted using the code in *trialfeatures*, and labelled as good/bad trials (ground truth, e.g. visual rejection).
+The *trialclassification* directory contains functions used to train and test a linear SVM classifier on single-trial features extracted using the code in *trialfeatures*, and labelled as good/bad trials (ground truth, e.g. visual rejection).
 
 The code here uses the [LibSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/) and [LibLinear] (https://www.csie.ntu.edu.tw/~cjlin/liblinear/) implementations. The libraries are included in the folder. Make sure that the trial classification code is added to your path using `addpath(genpath)`.
 
@@ -10,7 +10,7 @@ As a demo and to see what the code can do, use
 
 # Structure 
 
-The classification directory contains:
+The trialclassification directory contains:
 *  `get_svm_data`: function to select and concatenate certain metrics among the features extracted. We might want to test summary features, channel maxima, or across-time features 
 separately. See function documentation for more details. This gets the features                   into classification-ready format.
 * `run_classification_analysis`: wrapper script that extracts data and runs classification 
