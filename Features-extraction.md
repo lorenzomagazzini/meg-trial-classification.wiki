@@ -24,6 +24,7 @@ Functions for visualising trial features. A more detailed description is include
 * `plot_mds_features`. Draws a figure to visualise features with Matlab's multi-dimensional scaling function. The input structure "features" is the output of `extract_trialfeatures`.
 * `plot_metric_comparison`. Draws a figure to visualise two features and compare the distribution of accepted and rejected trials.
 * `plot_metric_histogram`. Plots the histogram distribution of a single feature, comparing accepted and rejected trials.
+* `get_featurepairs`. Called by `plot_featurepairs`.
 
 ---
 
