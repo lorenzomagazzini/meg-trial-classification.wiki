@@ -15,6 +15,14 @@ For more information, see each function's help. All functions support the slidin
 
 ---
 
+### slidingwindow
+
+Functions and scripts implementing the sliding-window approach described above.
+
+* `extract_trialfeatures_sw`
+
+---
+
 ### workinprogress
 
 Mostly messy, incomplete or inefficient code which for some reason is worth keeping and doesn't make it into the "deprecated" directory.
