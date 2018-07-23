@@ -2,7 +2,7 @@
 
 ### featuresextraction_func
 
-For more information, see each function's help. All functions support the sliding-window approach (see above).
+Functions for extracting trial features. A more detailed description is included in each function's help. All functions support the sliding-window approach described above.
 
 **Feature extraction functions:**
 * `extract_trialfeatures`. Calls the individual feature-extraction functions included in this list (below) and returns the resulting summary metrics in separate fields of a Matlab structure.
@@ -15,10 +15,23 @@ For more information, see each function's help. All functions support the slidin
 
 ---
 
+### plotting_func
+
+Functions for visualising trial features. A more detailed description is included in each function's help.
+
+**Plotting functions:**
+* `plot_featurepairs`. Draws a figure to compare features pairwise with scatter plots in which accepted and rejected trials are marked with different colours. The input structure "features" is the output of `extract_trialfeatures`.
+* `plot_mds_features`. Draws a figure to visualise features with Matlab's multi-dimensional scaling function. The input structure "features" is the output of `extract_trialfeatures`.
+* `plot_metric_comparison`. Draws a figure to visualise two features and compare the distribution of accepted and rejected trials.
+* `plot_metric_histogram`. Plots the histogram distribution of a single feature, comparing accepted and rejected trials.
+
+---
+
 ### slidingwindow
 
 Functions and scripts implementing the sliding-window approach described above.
 
+**Sliding window functions:**
 * `extract_trialfeatures_sw`
 
 ---
