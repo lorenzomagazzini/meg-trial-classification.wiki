@@ -33,7 +33,8 @@ Functions for visualising trial features. A more detailed description is include
 Functions and scripts implementing the sliding-window approach described above.
 
 **Sliding window functions:**
-* `extract_trialfeatures_sw`
+* `extract_trialfeatures_sw`. Calls the individual feature-extraction functions (see above) using the sliding-window approach.
+* `calculate_sliding_window_metric`. Called by `extract_trialfeatures_sw`. Wraps around the individual feature-extraction functions using the sliding-window approach.
 
 ---
 
@@ -46,6 +47,7 @@ Mostly messy, incomplete or inefficient code which for some reason is worth keep
 * `get_trial_deviation`. Requires more thinking.
 
 **Scripts:**
+* `deprecated_trialfeatures`. Script with old, commented-out code for features extraction. Deprecated.
 * `trialpower`. Script for extracting band-limited power. Requires more work in order for such metric to be used as feature.
 * `trialwavelet`. Script for calculating Morlet's Wavelet time-frequency representation of trial time-series. Attempts to cluster the Wavelet coefficients (in this case log-transformed power values) around K means. The idea is to test whether the histogram representations (i.e. the distribution of datapoints across the K means) differ between accepted and rejected trials.
 
