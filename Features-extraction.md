@@ -1,6 +1,6 @@
 ## Subdirectories in trialfeatures
 
-### feat_extract_func
+### featuresextraction_func
 
 For more information, see each function's help. All functions support the sliding-window approach (see above).
 
