@@ -7,7 +7,7 @@ Functions for extracting trial features. A more detailed description is included
 **Feature extraction functions:**
 * `extract_trialfeatures`. Calls the individual feature-extraction functions included in this list (below) and returns the resulting summary metrics in separate fields of a Matlab structure.
 * `get_btwn_chan_correlation`. Calculates the correlation coefficient between two vectors, where the elements in each vector are values sampled across channels at two different timepoints. The correlation coefficients are calculated for each pair of timepoints and then averaged.
-* `get_wthn_chan_correlation`. CCalculates the correlation coefficient between two vectors, where the elements in each vector are values sampled over time in two different channels. The correlation coefficients are calculated for each pair of channels and then averaged.
+* `get_wthn_chan_correlation`. Calculates the correlation coefficient between two vectors, where the elements in each vector are values sampled over time in two different channels. The correlation coefficients are calculated for each pair of channels and then averaged.
 * `get_btwn_chan_kurtosis`. Calculates kurtosis across channels, separately for each timepoint.
 * `get_wthn_chan_kurtosis`. Calculates kurtosis over time, separately for each channel.
 * `get_btwn_chan_variance`. Calculates variance across channels, separately for each timepoint.
