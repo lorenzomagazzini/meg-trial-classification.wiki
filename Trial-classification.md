@@ -58,4 +58,19 @@ The cross-validation functions described below output a `results` structure cont
 *`svm_decode_holdout`: this function performs training and testing on different datasets provided 
                        by the user (hold-out cross-validation).
 
+# Plotting functions
 
+Three plotting functions are available, which help visualize the results obtained using the classification functions.
+
+* `plot_classification results`: plots a structure containing results (including classifier 
+                                 weights), as obtained from the cross-validation functions 
+                                 described above. If the structure has several elements (i.e. is 
+                                 non-scalar), all are plotted separately. A confusion matrix is 
+                                 plotted on the left, with the classifier weights plotted on the right.
+* `plot_loocv_classification_results`: this is designed for leave-one-out CV results, where 
+                                       results for each left-out subject are stored as elements in 
+                                       a non-scalar structure. Accuracy for each left-out subject 
+                                       is plotted on the left, with specificity and sensitivity on 
+                                       the right.
+* `plot_confusion_matrices`: where results are stored in different files, this function will load 
+                             the files and plot the confusion matrices in a single figure.
