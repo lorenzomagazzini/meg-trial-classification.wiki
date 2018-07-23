@@ -1,6 +1,6 @@
 ## Subdirectories in trialfeatures
 
-### featuresextraction_func
+### 1. featuresextraction_func
 
 Functions for extracting trial features. A more detailed description is included in each function's help. All functions support the sliding-window approach described above.
 
@@ -15,7 +15,7 @@ Functions for extracting trial features. A more detailed description is included
 
 ---
 
-### plotting_func
+### 2. plotting_func
 
 Functions for visualising trial features. A more detailed description is included in each function's help.
 
@@ -28,7 +28,7 @@ Functions for visualising trial features. A more detailed description is include
 
 ---
 
-### slidingwindow
+### 3. slidingwindow
 
 Functions and scripts implementing the sliding-window approach described above.
 
@@ -38,7 +38,7 @@ Functions and scripts implementing the sliding-window approach described above.
 
 ---
 
-### workinprogress
+### 4. workinprogress
 
 Mostly messy, incomplete or inefficient code which for some reason is worth keeping and doesn't make it into the "deprecated" directory.
 
@@ -53,6 +53,6 @@ Mostly messy, incomplete or inefficient code which for some reason is worth keep
 
 ---
 
-### deprecated
+### 5. deprecated
 
 Hidden content.
