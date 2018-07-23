@@ -1,4 +1,15 @@
-## Subdirectories in trialfeatures
+# Trial features extraction and visualisation code
+
+## Overview
+
+**Scripts:**
+* `label_trials`
+* `run_extract_trialfeatures`
+* `run_extract_trialfeatures_slidingwindow`
+* `visualise_trialfeatures`
+
+
+## Subdirectories explained
 
 ### 1. featuresextraction_func
 
@@ -55,4 +66,4 @@ Mostly messy, incomplete or inefficient code which for some reason is worth keep
 
 ### 5. deprecated
 
-Hidden content.
+Ignored directory.
