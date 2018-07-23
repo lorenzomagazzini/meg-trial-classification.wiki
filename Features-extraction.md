@@ -3,7 +3,6 @@
 ## Overview
 
 **Scripts:**
-* `label_trials`
 * `run_extract_trialfeatures`
 * `run_extract_trialfeatures_slidingwindow`
 * `visualise_trialfeatures`
