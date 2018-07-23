@@ -10,7 +10,7 @@
 
 ## Subdirectories explained
 
-### 1. featuresextraction_func
+### 1. featuresextraction
 
 Functions for extracting trial features. A more detailed description is included in each function's help. All functions support the sliding-window approach described above.
 
@@ -25,7 +25,7 @@ Functions for extracting trial features. A more detailed description is included
 
 ---
 
-### 2. plotting_func
+### 2. plotting
 
 Functions for visualising trial features. A more detailed description is included in each function's help.
 
