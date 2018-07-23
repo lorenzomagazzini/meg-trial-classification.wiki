@@ -11,27 +11,24 @@ As a demo and to see what the code can do, use
 # Structure 
 
 The classification directory contains:
-*  `get_svm_data`: function to select and concatenate certain metrics among the features extracted. 
-                   We might want to test summary features, channel maxima, or across-time features 
-                   separately. See function documentation for more details. This gets the features 
-                   into classification-ready format.
+*  `get_svm_data`: function to select and concatenate certain metrics among the features extracted. We might want to test summary features, channel maxima, or across-time features 
+separately. See function documentation for more details. This gets the features                   into classification-ready format.
 * `run_classification_analysis`: wrapper script that extracts data and runs classification 
-                                 analyses.
-
+ analyses.
 * **classification**: folder containing classification functions.
 * **plotting**: folder containing plotting functions to visualize classification results.
 
 # Classification functions
 
 This folder contains classification functions that implement the LibSVM/LibLinear classifier.
-All functions require as input a data matrix of *trials X features*, and a label vector.
+All functions require as input a data matrix of *trials* X *features*, and a label vector.
 
 **Options and defaults:**
 Other options can be specified as name-value pairs (see each function's documentation). 
-By default, the functions implement a linear L2 SVM with a box constraint of 1. Feature standardization is done based on the training set and classifier weights are not calculated unless required. Where kfold cross-validation are used, the default is to use 5 folds and a single cross-validation iteration.
+By default, the functions use a linear L2 SVM with a box constraint of 1. Feature standardization is done based on the training set and classifier weights are not calculated unless required. Where kfold cross-validation are used, the default is to use 5 folds and a single cross-validation iteration.
 
 **Outputs:**
-The cross-validation functions described below output a `results` structure containing different metrics to assess classifier performance:
+The cross-validation functions below output a `results` structure containing different metrics to assess classifier performance:
 *  Accuracy (average, per fold, and error)
 *  Confusion matrix (predicted vs observed labels)
 *  Sensitivity and specificity
@@ -42,35 +39,28 @@ The cross-validation functions described below output a `results` structure cont
 **Functions:**
 
 *  `svm_args`: class definition file, contains all arguments that can be customized, including 
-               classifier type and cross-validation options. These can be specified as Name-Value 
-               argument pairs in the other functions.
-* `svm_train`: this function simply trains an SVM model on input data, and outputs the trained 
+               classifier type and cross-validation options; called by the other functions.
+* `svm_train`: this function simply trains an SVM on input data, and outputs the trained 
                model (LibLinear).
-* `svm_decode_kfold`: this function performs stratified kfold cross-validation for model 
+* `svm_decode_kfold`: this function runs stratified kfold cross-validation for model 
                       evaluation using random partitions. (Requires the statistics and machine 
-                      learning toolbox; uses LibLinear). Can perform repeated CV iterations and 
-                      save results for all in a vectorial structure.
-* `svm_decode_kfold_libsvm`: this function performs the same as the previous function, but using 
+                      learning toolbox; uses LibLinear). Can run repeated CV iterations and 
+                      save results for all in a non-scalar structure.
+* `svm_decode_kfold_libsvm`: this function does the same, but using 
                              the LibSVM implementation rather than LibLinear. This is useful if 
-                             (1) we want to implement a nonlinear SVM, or (2) we want to calculate 
+                             (1) we want to use a nonlinear SVM, or (2) we want to calculate 
                              posterior probabilities from the SVM scores to obtain the area under 
                              the curve (AUROC).
-* `svm_decode_holdout`: this function performs training and testing on different datasets provided 
+* `svm_decode_holdout`: this function does training and testing on different datasets provided 
                        by the user (hold-out cross-validation).
 
 # Plotting functions
 
-Three plotting functions are available, which help visualize the results obtained using the classification functions.
+Three plotting functions can help visualize results from the classification functions:
 
 * `plot_classification results`: plots a structure containing results (including classifier 
-                                 weights), as obtained from the cross-validation functions 
-                                 described above. If the structure has several elements (i.e. is 
-                                 non-scalar), all are plotted separately. A confusion matrix is 
-                                 plotted on the left, with the classifier weights plotted on the right.
-* `plot_loocv_classification_results`: this is designed for leave-one-out CV results, where 
-                                       results for each left-out subject are stored as elements in 
-                                       a non-scalar structure. Accuracy for each left-out subject 
-                                       is plotted on the left, with specificity and sensitivity on 
-                                       the right.
+ weights), as output by the cross-validation functions described above. If the structure is non-scalar, all elements are plotted separately. A confusion matrix is plotted on the left, with the classifier weights plotted on the right.
+* `plot_loocv_classification_results`: this plots leave-one-out CV results, where 
+results for each left-out subject are stored as elements in a non-scalar structure. Accuracy for each left-out subject is plotted on the left, with specificity and sensitivity on the right.
 * `plot_confusion_matrices`: where results are stored in different files, this function will load 
-                             the files and plot the confusion matrices in a single figure.
+the files and plot the confusion matrices in a single figure.
