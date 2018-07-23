@@ -18,7 +18,7 @@ separately. See function documentation for more details. This gets the features 
 * **classification**: folder containing classification functions.
 * **plotting**: folder containing plotting functions to visualize classification results.
 
-# Classification functions
+## Classification functions
 
 This folder contains classification functions that implement the LibSVM/LibLinear classifier.
 All functions require as input a data matrix of *trials* X *features*, and a label vector.
@@ -54,7 +54,7 @@ The cross-validation functions below output a `results` structure containing dif
 * `svm_decode_holdout`: this function does training and testing on different datasets provided 
                        by the user (hold-out cross-validation).
 
-# Plotting functions
+## Plotting functions
 
 Three plotting functions can help visualize results from the classification functions:
 
