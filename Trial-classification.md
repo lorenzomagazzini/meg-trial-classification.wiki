@@ -8,6 +8,9 @@ As a demo and to see what the code can do, use
 
 `run_classification_analysis`: This only requires a list of files containing features, output by the feature extraction code described [here](.\Features extraction), and a path to save results. It runs within-subject five-fold cross-validation (CV) and cross-subject leave-one-out CV and 5-fold CV, outputs results, and plots them.
 
+To run this on the example data provided (from the data/trainfeatures directory):
+`run_classification_analysis({'01features.mat','02features.mat'}, pwd)`
+
 # Structure 
 
 The trialclassification directory contains:
