@@ -55,7 +55,7 @@ The cross-validation functions described below output a `results` structure cont
                              (1) we want to implement a nonlinear SVM, or (2) we want to calculate 
                              posterior probabilities from the SVM scores to obtain the area under 
                              the curve (AUROC).
-*`svm_decode_holdout`: this function performs training and testing on different datasets provided 
+* `svm_decode_holdout`: this function performs training and testing on different datasets provided 
                        by the user (hold-out cross-validation).
 
 # Plotting functions
