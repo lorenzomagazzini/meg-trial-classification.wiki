@@ -29,7 +29,7 @@ All functions require as input a data matrix of *trials* X *features*, and a lab
 
 **Options and defaults:**
 Other options can be specified as name-value pairs (see each function's documentation). 
-By default, the functions use a linear L2 SVM with a box constraint of 1. Feature standardization is done based on the training set and classifier weights are not calculated unless required. Where kfold cross-validation are used, the default is to use 5 folds and a single cross-validation iteration.
+By default, the functions use a linear L2 SVM with a box constraint of 1. Feature standardization is done based on the training set and classifier weights are not output unless requested. Where kfold cross-validation is used, the default is to use 5 folds and a single cross-validation iteration.
 
 **Outputs:**
 The cross-validation functions below output a `results` structure containing different metrics to assess classifier performance:
