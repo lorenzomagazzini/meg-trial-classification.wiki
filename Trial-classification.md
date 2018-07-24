@@ -20,7 +20,7 @@ separately. See function documentation for more details. This gets the features 
  analyses.
 * **classification**: folder containing classification functions.
 * **plotting**: folder containing plotting functions to visualize classification results.
-* **workinprogress*: in-progress code.
+* **workinprogress**: folder with in-progress code.
 
 ## Classification functions
 
