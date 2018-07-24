@@ -20,6 +20,7 @@ separately. See function documentation for more details. This gets the features 
  analyses.
 * **classification**: folder containing classification functions.
 * **plotting**: folder containing plotting functions to visualize classification results.
+* **workinprogress*: in-progress code.
 
 ## Classification functions
 
@@ -67,3 +68,10 @@ Three plotting functions can help visualize results from the classification func
 results for each left-out subject are stored as elements in a non-scalar structure. Accuracy for each left-out subject is plotted on the left, with specificity and sensitivity on the right.
 * `plot_confusion_matrices`: where results are stored in different files, this function will load 
 the files and plot the confusion matrices in a single figure.
+
+## Work in progress
+
+Scripts in the *workinprogress* folder are unfinished/undocumented/untested code that runs
+* recursive feature elimination: `RFE.m`
+* recursive feature elimination with CV: `RFE_CV.m`
+In these scripts, a classifier is run with the full feature set and the feature associated with the weakest weight is eliminated. The process is repeated with the remaining features, until only the pre-specified number of features are left.
