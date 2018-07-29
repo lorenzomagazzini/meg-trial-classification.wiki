@@ -1,4 +1,4 @@
-The *trialclassification* directory contains functions used to train and test a linear SVM classifier on single-trial features extracted using the code in *trialfeatures*, and labelled as good/bad trials (ground truth, e.g. visual rejection).
+The *trialclassification* directory contains functions used to train and test a linear SVM classifier on single-trial features extracted using the code in *trialfeatures*, and labelled as good/bad trials (ground truth, e.g. visual rejection). 
 
 The code here uses the [LibSVM](https://www.csie.ntu.edu.tw/~cjlin/libsvm/) and [LibLinear] (https://www.csie.ntu.edu.tw/~cjlin/liblinear/) implementations. The libraries are included in the folder. Make sure that the trial classification code is added to your path using `addpath(genpath)`.
 
@@ -70,6 +70,8 @@ results for each left-out subject are stored as elements in a non-scalar structu
 the files and plot the confusion matrices in a single figure.
 
 ## Work in progress
+
+The goal is to eventually train a model capable of generalizing to previously unseen data (ground truth not known) with reliable accuracy.
 
 Scripts in the *workinprogress* folder are unfinished/undocumented/untested code that runs
 * recursive feature elimination: `RFE.m`
