@@ -4,7 +4,7 @@ The code here is a project to detect informative features in MEG data (trial epo
 
 The pipeline currently includes 2 stages:
 
-1. [Feature extraction](.\Features extraction)
+1. [Features extraction](.\Features extraction)
 2. [Classification](.\Trial classification)
 
 The code requires the [Fieldtrip toolbox](http://www.fieldtriptoolbox.org/) and was last tested with FieldTrip version [20180630](ftp://ftp.fieldtriptoolbox.org/pub/fieldtrip/) in MATLAB R2015a.
