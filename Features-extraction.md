@@ -1,4 +1,4 @@
-# Trial features extraction and visualisation code
+# Features extraction and visualisation
 
 This wiki page assumes that the reader has at least some basic knowledge of what MEG recordings are, and why they can be contaminated by artifacts.
 
