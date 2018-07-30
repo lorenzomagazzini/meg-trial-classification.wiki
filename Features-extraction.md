@@ -1,6 +1,6 @@
 # Features extraction and visualisation
 
-This wiki page assumes that the reader has at least some basic knowledge of what MEG recordings are, and why they can be contaminated by artifacts.
+This wiki page assumes that the reader has at least some basic knowledge of what MEG recordings are, and why they can be contaminated by artefacts.
 
 Table of Contents:
 
@@ -25,16 +25,16 @@ _NOTE: The colour map in this figure was generated using [cmocean for MATLAB](ht
 
 Fiure 1 illustrates the data from a continuous MEG recording, epoched into 150 consecutive trials of 2 s duration each (file `sub-cdf023_task-resteyesopen_meg-epoched.mat` (in [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)). The amplitude of the signal in each trial is plotted on the y axis, with time on the x axis.
 
-The signal, measured by multiple MEG channels, is demeaned and overlaid in order to highlight physiological artifacts such as eye blinks, which result in large deviations from the mean. Artifacts from muscle activity would be equally easy to spot by high-pass filtering the data first.  Trials labelled as containing artifacts are plotted within red axes.
+The signal, measured by multiple MEG channels, is demeaned and overlaid in order to highlight physiological artefacts such as eye blinks, which result in large deviations from the mean. Artefacts from muscle activity would be equally easy to spot by high-pass filtering the data first.  Trials labelled as containing artefacts are plotted within red axes.
 
-In order to distinguish trials containing artifacts (i.e. _trials to reject_) from "clean" ones (i.e. _trials to accept_), we can calculate a number of different statistics, e.g., variance, kurtosis, correlation, etc., both within and between channels (or channel pairs).
+In order to distinguish trials containing artefacts (i.e. _trials to reject_) from "clean" ones (i.e. _trials to accept_), we can calculate a number of different statistics, e.g., variance, kurtosis, correlation, etc., both within and between channels (or channel pairs).
 
 Let's consider the variance within channels:
 
 _Figure 2_
 ![example_log-within-channel-variance.png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures/figures/example_log-within-channel-variance.png)
 
-Figure 2 illustrates the variance of the signal measured by each channel (on the x axis) in each trial (on the y axis). Although the variance of the time-series is generally higher for some channel groups than others (vertical "stripes"), differences in variance are observed also among trials (horizontal "stripes" or "blobs"). Presumably, the latter difference reflects, at least to some extent, the presence of artifactual signals in some of the trials (as illustrated in Figure 1).
+Figure 2 illustrates the variance of the signal measured by each channel (on the x axis) in each trial (on the y axis). Although the variance of the time-series is generally higher for some channel groups than others (vertical "stripes"), differences in variance are observed also among trials (horizontal "stripes" or "blobs"). Presumably, the latter difference reflects, at least to some extent, the presence of artefactual signals in some of the trials (as illustrated in Figure 1).
 
 For dimensionality-reduction purposes, we can calculate either the maximum or the average variance across channels, which reduces our data from a NTrials x NChannels x NSamples matrix to a NTrials x 1 array. We call this a "_feature_", which we can use for automatic [trial classification](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Trial-classification).
 
@@ -58,7 +58,7 @@ Figure 4 illustrates the distribution of four features: avg & max within-channel
 
 ## The sliding-window approach
 
-As illustrated in Figure 1, artifacts can be short-lived, occupying only a fraction of the data points included in a trial epoch. This means that certain features can be less representative of these artifacts, when the metric is calculated (or averaged) over the entire duration of the trial.
+As illustrated in Figure 1, artefacts can be short-lived, occupying only a fraction of the data points included in a trial epoch. This means that certain features can be less representative of these artefacts, when the metric is calculated (or averaged) over the entire duration of the trial.
 
 One way-around is to calculate the statistic of interest (e.g., variance, correlation, etc.) over multiple, shorter, overlapping time-windows within the trial, i.e. using a "_sliding-window approach_". For dimensionality-reduction purposes, the resulting NChannels x NWindows matrix of each trial can be summarised by selecting the sliding window with highest value of the statistic, if this is expected to maximise the difference between the two trial classes.
 
