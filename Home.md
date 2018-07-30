@@ -1,6 +1,6 @@
 # Trial classification: automatic detection of trials containing artefacts in MEG data
 
-The code here is a project to detect informative features in MEG data (trial epochs) and use them as input to a Support Vector Machine (SVM) classifier in order to detect artefactual trials.
+The code contained within this repository is a project to extract informative summary statistics from epoched MEG data (trial features) and use them as input to a Support Vector Machine (SVM) classifier in order to automatically identify artifacts (trial classification).
 
 The pipeline currently includes 2 stages:
 
