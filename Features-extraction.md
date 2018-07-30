@@ -13,11 +13,23 @@ Fiure 1 illustrates 150 consecutive trials of 2 s duration each (from file `sub-
 
 In order to distinguish trials containing artifacts (i.e. _to reject_) from "clean" trials (i.e. _to accept_ for further analyses), we can calculate a number of different summary statistics, e.g., variance, kurtosis, correlation, etc., both within and between channels (or channel pairs).
 
-For example, let's look at the variance of the time-series data within each channel, calculated separately for each trial.
+Let's consider the within-channel variance:
 
 _Figure 2_
 ![example_log-within-channel-variance.png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures/figures/example_log-within-channel-variance.png)
 
+Figure 2 illustrates the variance of the signal measured by each channel (on the x axis) in each trial (on the y axis). Although the variance of the time-series is generally higher for some channel groups than others (vertical "stripes"), differences in variance are observed also among trials (horizontal "stripes" or "blobs"). Presumably, the latter difference reflects, at least to some extent, the presence of artifactual signals in some of the trials (as illustrated in Figure 1).
+
+Let's compare the two trial classes:
+
+_Figure 3_
+![example_var-avg-(wthn)-V-var-max-(wthn).png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/data/trainfeatures/figures/example_var-avg-(wthn)-V-var-max-(wthn).png)
+
+Figure 3 illustrates the distribution of within-channel variance between trials _to accept_ (in green) and trials _to reject_ (in red). For dimensionality-reduction purposes, we can calculate either the maximum or the average variance across channels, which reduces our data from a NTrials x NChannels x NSamples matrix to a NTrials x 1 array. We call this a "_feature_", and we will use it for automatic [trial classification](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Trial-classification).
+
+...
+
+_NOTE:_ The colour maps used in some of these figures were generated using [cmocean for MATLAB](https://uk.mathworks.com/matlabcentral/fileexchange/57773-cmocean-perceptually-uniform-colormaps). More information [here](https://matplotlib.org/cmocean/) and on [GitHub](https://github.com/matplotlib/cmocean).
 
 ## Directory explained
 
