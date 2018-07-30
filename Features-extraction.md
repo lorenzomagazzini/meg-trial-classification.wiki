@@ -16,8 +16,6 @@ Table of Contents:
 
 ## Overview
 
-The code included in the [**trialfeatures** directory](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) can be used to extract single-trial features from the data.
-
 Let's consider the following example dataset:
 
 _Figure 1_
@@ -83,6 +81,9 @@ The comparison shows, for this specific feature, that the sliding-window approac
 ## Directory explained
 
 ### [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures)
+
+The code included in this directory can be used to calculate various single-trial features extracted from the input data and to visualise them in different ways.
+
 
 **Scripts for features extraction and visualisation:**
 * `run_extract_trialfeatures`. Reads in the data (from [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)) and performs basic preprocessing (low-pass or high-pass filtering, optional). Then loads the trial labels (from [data/trainlabels](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/trainlabels)) before calling either function `extract_trialfeatures` or function `extract_trialfeatures_sw`, both of which are [explained below](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#featuresextraction).
