@@ -4,9 +4,19 @@
 
 The code included in the [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) directory can be used to extract single-trial features from the data.
 
-Let's consider the following dataset, consisting of 150 consecutive trials, each of 2 s duration.
+Let's consider the following dataset:
 
-![sub-cdf023_task-resteyesopen_epoch-labels](/uploads/483b985fb6d4742d11f671b493a93e0a/sub-cdf023_task-resteyesopen_epoch-labels.png)
+_Figure 1_
+![sub-cdf023_task-resteyesopen_epoch-labels](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/traindata/figures/sub-cdf023_task-resteyesopen_epoch-labels.png)
+
+Fiure 1 illustrates 150 consecutive trials of 2 s duration each (from file `sub-cdf023_task-resteyesopen_meg-epoched.mat` in [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)). Trials plotted within red boxes are labelled as containing artifacts. For each trial, the data from multiple channels is demeaned and overlaid, highlighting artifacts such as blinks which result in large deviations from the mean. (Artifacts from muscle activity would be equally easy to spot in the high-pass filtered data).
+
+In order to distinguish trials containing artifacts (i.e. _to reject_) from "clean" trials (i.e. _to accept_ for further analyses), we can calculate a number of different summary statistics, e.g., variance, kurtosis, correlation, etc., both within and between channels (or channel pairs).
+
+For example, let's look at the variance of the time-series data within each channel, calculated separately for each trial.
+
+_Figure 2_
+![example_log-within-channel-variance.png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures/figures/example_log-within-channel-variance.png)
 
 
 ## Directory explained
