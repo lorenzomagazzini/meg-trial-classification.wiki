@@ -6,9 +6,7 @@ The code included in the [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c146
 
 Let's consider the following dataset, consisting of 150 consecutive trials, each of 2 s duration.
 
-
-![](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/data/traindata/figures/sub-cdf023_task-resteyesopen_epoch-labels.png)
-
+![sub-cdf023_task-resteyesopen_epoch-labels](/uploads/483b985fb6d4742d11f671b493a93e0a/sub-cdf023_task-resteyesopen_epoch-labels.png)
 
 
 ## Directory explained
