@@ -4,10 +4,15 @@ This wiki page assumes that the reader has at least some basic knowledge of what
 
 Table of Contents:
 
-* [1. Overview](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#overview)
-* [2. The sliding-window approach](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#the-sliding-window-approach)
-* [3. Directory explained](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#directory-explained)
-* [4. Sub-directories explained](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#sub-directories-explained)
+[1. Overview](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#overview)
+
+[2. The sliding-window approach](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#the-sliding-window-approach)
+
+[3. Directory explained](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#directory-explained)
+
+[4. Sub-directories explained](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#sub-directories-explained)
+
+---
 
 ## Overview
 
