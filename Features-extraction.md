@@ -4,14 +4,14 @@
 
 The code included in the [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) directory can be used to extract single-trial features from the data.
 
-Let's consider the following dataset:
+Let's consider the following example dataset:
 
 _Figure 1_
 ![sub-cdf023_task-resteyesopen_epoch-labels](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/traindata/figures/sub-cdf023_task-resteyesopen_epoch-labels.png)
 
-Fiure 1 illustrates 150 consecutive trials of 2 s duration each (from file `sub-cdf023_task-resteyesopen_meg-epoched.mat` in [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)). Trials plotted within red boxes are labelled as containing artifacts. For each trial, the data from multiple channels is demeaned and overlaid, highlighting artifacts such as blinks which result in large deviations from the mean. (Artifacts from muscle activity would be equally easy to spot in the high-pass filtered data).
+Fiure 1 illustrates the data from a continuous MEG recording, epoched into 150 consecutive trials (file `sub-cdf023_task-resteyesopen_meg-epoched.mat` (in [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)). For each epoch, or trial, the amplitude of the signal (on the y axis) is plotted over time(x axis), with red boxes indicating trials labelled as containing artifacts. The signal, measured by multiple MEG channels, is demeaned and overlaid in order to highlight artifacts such as blinks, which result in large deviations from the mean. Artifacts from muscle activity would be equally easy to spot by high-pass filtering the data first.
 
-In order to distinguish trials containing artifacts (i.e. _to reject_) from "clean" trials (i.e. _to accept_ for further analyses), we can calculate a number of different summary statistics, e.g., variance, kurtosis, correlation, etc., both within and between channels (or channel pairs).
+In order to distinguish trials containing artifacts (i.e. _trials to reject_) from "clean" ones (i.e. _trials to accept_), we can calculate a number of different summary statistics, e.g., variance, kurtosis, correlation, etc., both within and between channels (or channel pairs).
 
 Let's consider the within-channel variance:
 
@@ -20,14 +20,24 @@ _Figure 2_
 
 Figure 2 illustrates the variance of the signal measured by each channel (on the x axis) in each trial (on the y axis). Although the variance of the time-series is generally higher for some channel groups than others (vertical "stripes"), differences in variance are observed also among trials (horizontal "stripes" or "blobs"). Presumably, the latter difference reflects, at least to some extent, the presence of artifactual signals in some of the trials (as illustrated in Figure 1).
 
+For dimensionality-reduction purposes, we can calculate either the maximum or the average variance across channels, which reduces our data from a NTrials x NChannels x NSamples matrix to a NTrials x 1 array. We call this a "_feature_", which we can use for automatic [trial classification](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Trial-classification) along with other features.
+
 Let's compare the two trial classes:
 
 _Figure 3_
-![example_var-avg-(wthn)-V-var-max-(wthn).png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/data/trainfeatures/figures/example_var-avg-(wthn)-V-var-max-(wthn).png)
+![example_var-avg-(wthn)-V-var-max-(wthn).png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures/figures/example_var-avg-(wthn)-V-var-max-(wthn).png)
 
-Figure 3 illustrates the distribution of within-channel variance between trials _to accept_ (in green) and trials _to reject_ (in red). For dimensionality-reduction purposes, we can calculate either the maximum or the average variance across channels, which reduces our data from a NTrials x NChannels x NSamples matrix to a NTrials x 1 array. We call this a "_feature_", and we will use it for automatic [trial classification](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Trial-classification).
+Figure 3 illustrates the distribution of within-channel variance, when averaging (bottom left panel) and when taking the max across channels (bottom right panel). The direct comparison (panel at the top) suggests that _trials to accept_ (in green) and _trials to reject_ (in red) differ in their within-channel variance (either max or avg across channels).
 
-...
+Neither of these two features, however, seems to fully discriminate between the two classes. The idea, therefore, is to extract a number of different features, which, when combined into a single machine-learning model, can discriminate between trials with sufficient accuracy.
+
+Let's compare four simple features:
+
+_Figure 4_
+
+![example_var-hist.png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures/figures/example_var-hist.png)
+
+Figure 4 illustrates the distribution of four features: avg & max within-channel variance and avg & max between-channel variance. In this example, the features are all highly correlated, but in principle one could look at the distribution between classes to choose which feature might be most discriminant and therefore worth including in a classification model.
 
 _NOTE:_ The colour maps used in some of these figures were generated using [cmocean for MATLAB](https://uk.mathworks.com/matlabcentral/fileexchange/57773-cmocean-perceptually-uniform-colormaps). More information [here](https://matplotlib.org/cmocean/) and on [GitHub](https://github.com/matplotlib/cmocean).
 
