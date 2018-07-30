@@ -70,7 +70,7 @@ _Figure 5 - whole-trial approach_
 
 _Figure 6 - sliding-window approach_
 
-![example_btwn-chan-corr-hist.png](https://gitlab.cubric.cf.ac.uk/c1465333/https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures_slidingwindow/figures/example_btwn-chan-corr-hist.png)
+![example_btwn-chan-corr-hist.png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures_slidingwindow/figures/example_btwn-chan-corr-hist.png)
 
 Figure 5 illustrates the distribution of between-channel correlation coefficients (avg or max across channels). The same is illustrated in Figure 6, using the sliding-window approach, i.e. calculating the correlation for multiple time-windows within each trial and taking the maximum correlation across windows (instead of calculating a single coefficient for the whole trial epoch), before taking the avg/max across channels.
 
@@ -93,7 +93,7 @@ _NOTE:_ Before running the code, make sure to [add the entire path including sub
 
 ### [featuresextraction](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/featuresextraction)
 
-Functions for extracting trial features. A more detailed description is included in each function's help. All functions support the sliding-window approach [described above](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#overview).
+Functions for extracting trial features. A more detailed description is included in each function's help. All functions support the sliding-window approach [described above](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#the-sliding-window-approach).
 
 **Feature extraction functions:**
 * `extract_trialfeatures`. Calls the individual feature-extraction functions included in this list (below) and returns the resulting summary metrics (features) in separate fields of a Matlab structure.
@@ -121,7 +121,7 @@ Functions for visualising trial features. A more detailed description is include
 
 ### [slidingwindow](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/slidingwindow)
 
-Functions and scripts implementing the sliding-window approach [described above](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#overview).
+Functions and scripts implementing the sliding-window approach [described above](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#the-sliding-window-approach).
 
 **Sliding window functions:**
 * `extract_trialfeatures_sw`. Calls the individual [feature-extraction functions](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#featuresextraction) using the sliding-window approach.
