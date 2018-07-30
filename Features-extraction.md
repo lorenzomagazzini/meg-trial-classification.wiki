@@ -2,7 +2,12 @@
 
 ## Overview
 
-The code included in the [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) directory can be used to extract a number of features for each trial in the data.
+The code included in the [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) directory can be used to extract single-trial features from the data.
+
+Let's consider the following dataset, consisting of 150 consecutive trials, each of 2 s duration.
+
+
+![](data/traindata/figures/sub-cdf023_task-resteyesopen_epoch-labels.png)
 
 
 
@@ -14,7 +19,7 @@ The code included in the [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c146
 * `run_extract_trialfeatures`. Reads in the data (from [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)) and performs basic preprocessing (low-pass or high-pass filtering, optional). Then loads the trial labels (from [data/trainlabels](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/trainlabels)) before calling either function `extract_trialfeatures` or function `extract_trialfeatures_sw`, both of which are [explained below](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#featuresextraction).
 * `visualise_trialfeatures`. Plots figures for visualisation and comparison of the extracted features, as [illustrated above](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#overview).
 
-_NOTE:_ Before running the code, make sure that the entire repo is added to your path including subdirectories, i.e. [using `addpath(genpath())`](mathworks.com/help/matlab/ref/addpath.html).
+_NOTE:_ Before running the code, make sure to [add the entire path including subdirectories](mathworks.com/help/matlab/ref/addpath.html), i.e. using `addpath(genpath())`.
 
 
 ## Subdirectories explained
