@@ -2,10 +2,19 @@
 
 ## Overview
 
+The code included in the [trialfeatures](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) directory can be used to extract a number of features for each trial in the data.
+
+
+
+## Structure
+
 **Scripts:**
-* `run_extract_trialfeatures`
-* `run_extract_trialfeatures_slidingwindow`
-* `visualise_trialfeatures`
+* `[run_extract_trialfeatures](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/trialfeatures/run_extract_trialfeatures.m)`. 
+* `[visualise_trialfeatures](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/trialfeatures/visualise_trialfeatures.m)`. 
+
+_NOTE:_
+
+Before running the code, make sure that the repo is added to your path including all subdirectories, i.e. using `addpath(genpath())`.
 
 
 ## Subdirectories explained
