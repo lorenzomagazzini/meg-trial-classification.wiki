@@ -1,5 +1,14 @@
 # Trial features extraction and visualisation code
 
+This wiki page assumes that the reader has at least some basic knowledge of what MEG recordings are, and why they can be contaminated by artifacts.
+
+Table of Contents:
+
+* [1. Overview](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#overview)
+* [2. The sliding-window approach](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#the-sliding-window-approach)
+* [3. Directory explained](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#directory-explained)
+* [4. Sub-directories explained](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#sub-directories-explained)
+
 ## Overview
 
 The code included in the [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) directory can be used to extract single-trial features from the data.
@@ -9,11 +18,11 @@ Let's consider the following example dataset:
 _Figure 1_
 ![sub-cdf023_task-resteyesopen_epoch-labels](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/traindata/figures/sub-cdf023_task-resteyesopen_epoch-labels.png)
 
-Fiure 1 illustrates the data from a continuous MEG recording, epoched into 150 consecutive trials (file `sub-cdf023_task-resteyesopen_meg-epoched.mat` (in [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)). For each epoch, or trial, the amplitude of the signal (on the y axis) is plotted over time(x axis), with red boxes indicating trials labelled as containing artifacts. The signal, measured by multiple MEG channels, is demeaned and overlaid in order to highlight artifacts such as blinks, which result in large deviations from the mean. Artifacts from muscle activity would be equally easy to spot by high-pass filtering the data first.
-
 _NOTE: The colour map in this figure was generated using [cmocean for MATLAB](https://uk.mathworks.com/matlabcentral/fileexchange/57773-cmocean-perceptually-uniform-colormaps). More information [here](https://matplotlib.org/cmocean/) and on [GitHub](https://github.com/matplotlib/cmocean)._
 
-In order to distinguish trials containing artifacts (i.e. _trials to reject_) from "clean" ones (i.e. _trials to accept_), we can calculate a number of different summary statistics, e.g., variance, kurtosis, correlation, etc., both within and between channels (or channel pairs).
+Fiure 1 illustrates the data from a continuous MEG recording, epoched into 150 consecutive trials of 2 s duration each (file `sub-cdf023_task-resteyesopen_meg-epoched.mat` (in [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)). The amplitude of the signal in each trial epoch is plotted on the y axis, with time on the x axis.. The signal, measured by multiple MEG channels, is demeaned and overlaid in order to highlight physiological artifacts such as eye blinks, which result in large deviations from the mean. Artifacts from muscle activity would be equally easy to spot by high-pass filtering the data first.  Trials labelled as containing artifacts are plotted within boxes in red
+
+In order to distinguish trials containing artifacts (i.e. _trials to reject_) from "clean" ones (i.e. _trials to accept_), we can calculate a number of different statistics, e.g., variance, kurtosis, correlation, etc., both within and between channels (or channel pairs).
 
 Let's consider the within-channel variance:
 
@@ -42,6 +51,28 @@ _Figure 4_
 Figure 4 illustrates the distribution of four features: avg & max within-channel variance and avg & max between-channel variance. In this example, the features are all highly correlated, but in principle one could look at the distribution between classes to choose which feature might be most discriminant and therefore worth including in a classification model.
 
 
+## The sliding-window approach
+
+As illustrated in Figure 1, artifacts can be short-lived, occupying only a fraction of the data points included in a trial epoch. This means that certain features can be less representative of these artifacts, when the metric is calculated (or averaged) over the entire duration of the trial.
+
+One way-around is to calculate the statistic of interest (e.g., variance, correlation, etc.) over multiple, shorter, overlapping time-windows within the trial, i.e. using a "_sliding-window approach". For dimensionality-reduction purposes, the resulting NChannels x NWindows matrix of each trial can be summarised by selecting the sliding window with highest value of the statistic, if this is expected to maximise the difference between the two trial classes.
+
+Let's compare the two approaches:
+
+_Figure 5 - whole-trial approach_
+
+![example_btwn-chan-corr-hist.png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures/figures/example_btwn-chan-corr-hist.png)
+
+_Figure 6 - sliding-window approach_
+
+![example_btwn-chan-corr-hist.png](https://gitlab.cubric.cf.ac.uk/c1465333/https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures_slidingwindow/figures/example_btwn-chan-corr-hist.png)
+
+Figure 5 illustrates the distribution of between-channel correlation coefficients (avg or max across channels). The same is illustrated in Figure 6, using the sliding-window approach, i.e. calculating the correlation for multiple time-windows within each trial and taking the maximum correlation across windows (instead of calculating a single coefficient for the whole trial epoch), before taking the avg/max across channels.
+
+The comparison shows, for this specific feature, that the sliding-window approach results in less overlap between the two distributions, i.e. better discrimination between classes. It should be noticed, however, that this may not be the case for features in which the statistic of interest benefits from being calculated over larger portion of the trial. This is true for e.g., within-channel compared to within-channel kurtosis (see [sliding-window](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/data/trainfeatures_slidingwindow/figures/example_kurt-hist.png), and compare also with [whole-trial](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/data/trainfeatures/figures/example_kurt-hist.png) results).
+
+--- 
+
 ## Directory explained
 
 ### [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures)
@@ -53,14 +84,14 @@ Figure 4 illustrates the distribution of four features: avg & max within-channel
 _NOTE:_ Before running the code, make sure to [add the entire path including subdirectories](mathworks.com/help/matlab/ref/addpath.html), i.e. using `addpath(genpath())`.
 
 
-## Subdirectories explained
+## Sub-directories explained
 
 ### [featuresextraction](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/featuresextraction)
 
 Functions for extracting trial features. A more detailed description is included in each function's help. All functions support the sliding-window approach [described above](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#overview).
 
 **Feature extraction functions:**
-* `extract_trialfeatures`. Calls the individual feature-extraction functions included in this list (below) and returns the resulting summary metrics in separate fields of a Matlab structure.
+* `extract_trialfeatures`. Calls the individual feature-extraction functions included in this list (below) and returns the resulting summary metrics (features) in separate fields of a Matlab structure.
 * `get_btwn_chan_correlation`. Calculates the correlation coefficient between two vectors, where the elements in each vector are values sampled across channels at two different timepoints. The correlation coefficients are calculated for each pair of timepoints and then averaged.
 * `get_wthn_chan_correlation`. Calculates the correlation coefficient between two vectors, where the elements in each vector are values sampled over time in two different channels. The correlation coefficients are calculated for each pair of channels and then averaged.
 * `get_btwn_chan_kurtosis`. Calculates kurtosis across channels, separately for each timepoint.
