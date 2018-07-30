@@ -11,6 +11,8 @@ _Figure 1_
 
 Fiure 1 illustrates the data from a continuous MEG recording, epoched into 150 consecutive trials (file `sub-cdf023_task-resteyesopen_meg-epoched.mat` (in [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)). For each epoch, or trial, the amplitude of the signal (on the y axis) is plotted over time(x axis), with red boxes indicating trials labelled as containing artifacts. The signal, measured by multiple MEG channels, is demeaned and overlaid in order to highlight artifacts such as blinks, which result in large deviations from the mean. Artifacts from muscle activity would be equally easy to spot by high-pass filtering the data first.
 
+_NOTE: The colour map in this figure was generated using [cmocean for MATLAB](https://uk.mathworks.com/matlabcentral/fileexchange/57773-cmocean-perceptually-uniform-colormaps). More information [here](https://matplotlib.org/cmocean/) and on [GitHub](https://github.com/matplotlib/cmocean)._
+
 In order to distinguish trials containing artifacts (i.e. _trials to reject_) from "clean" ones (i.e. _trials to accept_), we can calculate a number of different summary statistics, e.g., variance, kurtosis, correlation, etc., both within and between channels (or channel pairs).
 
 Let's consider the within-channel variance:
@@ -39,7 +41,6 @@ _Figure 4_
 
 Figure 4 illustrates the distribution of four features: avg & max within-channel variance and avg & max between-channel variance. In this example, the features are all highly correlated, but in principle one could look at the distribution between classes to choose which feature might be most discriminant and therefore worth including in a classification model.
 
-_NOTE:_ The colour maps used in some of these figures were generated using [cmocean for MATLAB](https://uk.mathworks.com/matlabcentral/fileexchange/57773-cmocean-perceptually-uniform-colormaps). More information [here](https://matplotlib.org/cmocean/) and on [GitHub](https://github.com/matplotlib/cmocean).
 
 ## Directory explained
 
