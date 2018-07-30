@@ -2,24 +2,24 @@
 
 ## Overview
 
-The code included in the [trialfeatures](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) directory can be used to extract a number of features for each trial in the data.
+The code included in the [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) directory can be used to extract a number of features for each trial in the data.
 
 
 
-## Structure
+## Directory explained
 
-**Scripts:**
-* `[run_extract_trialfeatures](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/trialfeatures/run_extract_trialfeatures.m)`. 
-* `[visualise_trialfeatures](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/trialfeatures/visualise_trialfeatures.m)`. 
+### [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures)
 
-_NOTE:_
+**Scripts for features extraction and vidualisation:**
+* `run_extract_trialfeatures`. Reads in the data (from [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)) and performs basic preprocessing (low-pass or high-pass filtering, optional). It then loads the trial labels (from [data/trainlabels](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/trainlabels)) before calling either function `extract_trialfeatures` or function `extract_trialfeatures_sw`, both of which are [explained below](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#subdirectories-explained).
+* `visualise_trialfeatures`. 
 
-Before running the code, make sure that the repo is added to your path including all subdirectories, i.e. using `addpath(genpath())`.
+_NOTE:_ Before running the code, make sure that the entire repo is added to your path including subdirectories, i.e. [using `addpath(genpath())`](mathworks.com/help/matlab/ref/addpath.html).
 
 
 ## Subdirectories explained
 
-### 1. featuresextraction
+### [featuresextraction](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/featuresextraction)
 
 Functions for extracting trial features. A more detailed description is included in each function's help. All functions support the sliding-window approach described above.
 
@@ -34,7 +34,7 @@ Functions for extracting trial features. A more detailed description is included
 
 ---
 
-### 2. plotting
+### [plotting](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/plotting)
 
 Functions for visualising trial features. A more detailed description is included in each function's help.
 
@@ -47,7 +47,7 @@ Functions for visualising trial features. A more detailed description is include
 
 ---
 
-### 3. slidingwindow
+### [slidingwindow](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/slidingwindow)
 
 Functions and scripts implementing the sliding-window approach described above.
 
@@ -57,7 +57,7 @@ Functions and scripts implementing the sliding-window approach described above.
 
 ---
 
-### 4. workinprogress
+### [workinprogress](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/workinprogress)
 
 Mostly messy, incomplete or inefficient code which for some reason is worth keeping and doesn't make it into the "deprecated" directory.
 
@@ -72,6 +72,6 @@ Mostly messy, incomplete or inefficient code which for some reason is worth keep
 
 ---
 
-### 5. deprecated
+### [deprecated](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/deprecated)
 
 Ignored directory.
