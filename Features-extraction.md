@@ -16,7 +16,7 @@ Table of Contents:
 
 ## Overview
 
-The code included in the [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) directory can be used to extract single-trial features from the data.
+The code included in the [**trialfeatures** directory](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures) can be used to extract single-trial features from the data.
 
 Let's consider the following example dataset:
 
