@@ -21,8 +21,6 @@ Let's consider the following example dataset:
 _Figure 1_
 ![sub-cdf023_task-resteyesopen_epoch-labels](https://raw.githubusercontent.com/lorenzomagazzini/meg-trial-classification/master/data/traindata/figures/sub-cdf023_task-resteyesopen_epoch-labels.png)
 
-_NOTE: The colour map in this figure was generated using [cmocean for MATLAB](https://uk.mathworks.com/matlabcentral/fileexchange/57773-cmocean-perceptually-uniform-colormaps). More information [here](https://matplotlib.org/cmocean/) and on [GitHub](https://github.com/matplotlib/cmocean)._
-
 Fiure 1 illustrates the data from a continuous MEG recording, epoched into 150 consecutive trials of 2 s duration each (file `sub-cdf023_task-resteyesopen_meg-epoched.mat` (in [data/traindata](https://github.com/lorenzomagazzini/meg-trial-classification/tree/master/data/traindata)). The amplitude of the signal in each trial is plotted on the y axis, with time on the x axis.
 
 The signal, measured by multiple MEG channels, is demeaned and overlaid in order to highlight physiological artefacts such as eye blinks, which result in large deviations from the mean. Artefacts from muscle activity would be equally easy to spot by high-pass filtering the data first.  Trials labelled as containing artefacts are plotted within red axes.
