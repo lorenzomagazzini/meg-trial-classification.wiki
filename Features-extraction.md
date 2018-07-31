@@ -4,13 +4,13 @@ This wiki page assumes that the reader has at least some basic knowledge of what
 
 Table of Contents:
 
-[1. Overview](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#overview)
+[1. Overview](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Features-extraction#overview)
 
-[2. The sliding-window approach](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#the-sliding-window-approach)
+[2. The sliding-window approach](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Features-extraction#the-sliding-window-approach)
 
-[3. Directory explained](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#directory-explained)
+[3. Directory explained](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Features-extraction#directory-explained)
 
-[4. Sub-directories explained](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#sub-directories-explained)
+[4. Sub-directories explained](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Features-extraction#sub-directories-explained)
 
 ---
 
@@ -19,11 +19,11 @@ Table of Contents:
 Let's consider the following example dataset:
 
 _Figure 1_
-![sub-cdf023_task-resteyesopen_epoch-labels](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/traindata/figures/sub-cdf023_task-resteyesopen_epoch-labels.png)
+![sub-cdf023_task-resteyesopen_epoch-labels](https://raw.githubusercontent.com/lorenzomagazzini/meg-trial-classification/master/data/traindata/figures/sub-cdf023_task-resteyesopen_epoch-labels.png)
 
 _NOTE: The colour map in this figure was generated using [cmocean for MATLAB](https://uk.mathworks.com/matlabcentral/fileexchange/57773-cmocean-perceptually-uniform-colormaps). More information [here](https://matplotlib.org/cmocean/) and on [GitHub](https://github.com/matplotlib/cmocean)._
 
-Fiure 1 illustrates the data from a continuous MEG recording, epoched into 150 consecutive trials of 2 s duration each (file `sub-cdf023_task-resteyesopen_meg-epoched.mat` (in [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)). The amplitude of the signal in each trial is plotted on the y axis, with time on the x axis.
+Fiure 1 illustrates the data from a continuous MEG recording, epoched into 150 consecutive trials of 2 s duration each (file `sub-cdf023_task-resteyesopen_meg-epoched.mat` (in [data/traindata](https://github.com/lorenzomagazzini/meg-trial-classification/tree/master/data/traindata)). The amplitude of the signal in each trial is plotted on the y axis, with time on the x axis.
 
 The signal, measured by multiple MEG channels, is demeaned and overlaid in order to highlight physiological artefacts such as eye blinks, which result in large deviations from the mean. Artefacts from muscle activity would be equally easy to spot by high-pass filtering the data first.  Trials labelled as containing artefacts are plotted within red axes.
 
@@ -32,16 +32,16 @@ In order to distinguish trials containing artefacts (i.e. _trials to reject_) fr
 Let's consider the variance within channels:
 
 _Figure 2_
-![example_log-within-channel-variance.png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures/figures/example_log-within-channel-variance.png)
+![example_log-within-channel-variance.png](https://raw.githubusercontent.com/lorenzomagazzini/meg-trial-classification/master/data/trainfeatures/figures/example_log-within-channel-variance.png)
 
 Figure 2 illustrates the variance of the signal measured by each channel (on the x axis) in each trial (on the y axis). Although the variance of the time-series is generally higher for some channel groups than others (vertical "stripes"), differences in variance are observed also among trials (horizontal "stripes" or "blobs"). Presumably, the latter difference reflects, at least to some extent, the presence of artefactual signals in some of the trials (as illustrated in Figure 1).
 
-For dimensionality-reduction purposes, we can calculate either the maximum or the average variance across channels, which reduces our data from a NTrials x NChannels x NSamples matrix to a NTrials x 1 array. We call this a "_feature_", which we can use for automatic [trial classification](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Trial-classification).
+For dimensionality-reduction purposes, we can calculate either the maximum or the average variance across channels, which reduces our data from a NTrials x NChannels x NSamples matrix to a NTrials x 1 array. We call this a "_feature_", which we can use for automatic [trial classification](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Trial-classification).
 
 Let's compare the two trial classes:
 
 _Figure 3_
-![example_var-avg-(wthn)-V-var-max-(wthn).png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures/figures/example_var-avg-(wthn)-V-var-max-(wthn).png)
+![example_var-avg-(wthn)-V-var-max-(wthn).png](https://raw.githubusercontent.com/lorenzomagazzini/meg-trial-classification/master/data/trainfeatures/figures/example_var-avg-(wthn)-V-var-max-(wthn).png)
 
 Figure 3 illustrates the distribution of within-channel variance, when averaging (bottom left panel) and when taking the max across channels (bottom right panel). The direct comparison (panel at the top) suggests that _trials to accept_ (in green) and _trials to reject_ (in red) differ in their within-channel variance (either max or avg across channels).
 
@@ -51,7 +51,7 @@ Let's compare four simple features:
 
 _Figure 4_
 
-![example_var-hist.png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures/figures/example_var-hist.png)
+![example_var-hist.png](https://raw.githubusercontent.com/lorenzomagazzini/meg-trial-classification/master/data/trainfeatures/figures/example_var-hist.png)
 
 Figure 4 illustrates the distribution of four features: avg & max within-channel variance and avg & max between-channel variance. In this example, the features are all highly correlated, but in principle one could look at how the classes are distributed to choose the feature that best discriminates between two and which is therefore worth including in the classification model.
 
@@ -66,37 +66,37 @@ Let's compare the two approaches:
 
 _Figure 5 - whole-trial approach_
 
-![example_btwn-chan-corr-hist.png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures/figures/example_btwn-chan-corr-hist.png)
+![example_btwn-chan-corr-hist.png](https://raw.githubusercontent.com/lorenzomagazzini/meg-trial-classification/master/data/trainfeatures/figures/example_btwn-chan-corr-hist.png)
 
 _Figure 6 - sliding-window approach_
 
-![example_btwn-chan-corr-hist.png](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/raw/master/data/trainfeatures_slidingwindow/figures/example_btwn-chan-corr-hist.png)
+![example_btwn-chan-corr-hist.png](https://raw.githubusercontent.com/lorenzomagazzini/meg-trial-classification/master/data/trainfeatures_slidingwindow/figures/example_btwn-chan-corr-hist.png)
 
 Figure 5 illustrates the distribution of between-channel correlation coefficients (avg or max across channels). The same is illustrated in Figure 6, using the sliding-window approach, i.e. calculating the correlation for multiple time-windows within each trial and taking the maximum correlation across windows (instead of calculating a single coefficient for the whole trial epoch), before taking the avg/max across channels.
 
-The comparison shows, for this specific feature, that the sliding-window approach results in less overlap between the two distributions, i.e. better discrimination between classes. It should be noticed, however, that this may not be the case for features in which the statistic of interest benefits from being calculated over larger portion of the trial. This is true for e.g., within-channel compared to within-channel kurtosis (see [sliding-window](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/data/trainfeatures_slidingwindow/figures/example_kurt-hist.png), and compare also with [whole-trial](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/blob/master/data/trainfeatures/figures/example_kurt-hist.png) results).
+The comparison shows, for this specific feature, that the sliding-window approach results in less overlap between the two distributions, i.e. better discrimination between classes. It should be noticed, however, that this may not be the case for features in which the statistic of interest benefits from being calculated over larger portion of the trial. This is true for e.g., within-channel compared to within-channel kurtosis (see [sliding-window](https://github.com/lorenzomagazzini/meg-trial-classification/blob/master/data/trainfeatures_slidingwindow/figures/example_kurt-hist.png), and compare also with [whole-trial](https://github.com/lorenzomagazzini/meg-trial-classification/blob/master/data/trainfeatures/figures/example_kurt-hist.png) results).
 
 --- 
 
 ## Directory explained
 
-### [**trialfeatures**](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures)
+### [**trialfeatures**](https://github.com/lorenzomagazzini/meg-trial-classification/tree/master/trialfeatures)
 
 The code included in this directory can be used to calculate various single-trial features extracted from the input data and to visualise them in different ways.
 
 
 **Scripts for features extraction and visualisation:**
-* `run_extract_trialfeatures`. Reads in the data (from [data/traindata](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/traindata)) and performs basic preprocessing (low-pass or high-pass filtering, optional). Then loads the trial labels (from [data/trainlabels](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/data/trainlabels)) before calling either function `extract_trialfeatures` or function `extract_trialfeatures_sw`, both of which are [explained below](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#featuresextraction).
-* `visualise_trialfeatures`. Plots figures for visualisation and comparison of the extracted features, as [illustrated above](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#overview).
+* `run_extract_trialfeatures`. Reads in the data (from [data/traindata](https://github.com/lorenzomagazzini/meg-trial-classification/tree/master/data/traindata)) and performs basic preprocessing (low-pass or high-pass filtering, optional). Then loads the trial labels (from [data/trainlabels](https://github.com/lorenzomagazzini/meg-trial-classification/tree/master/data/trainlabels)) before calling either function `extract_trialfeatures` or function `extract_trialfeatures_sw`, both of which are [explained below](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Features-extraction#featuresextraction).
+* `visualise_trialfeatures`. Plots figures for visualisation and comparison of the extracted features, as [illustrated above](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Features-extraction#overview).
 
 _NOTE:_ Before running the code, make sure to add the entire path including subdirectories, i.e. using `addpath(genpath())`.
 
 
 ## Sub-directories explained
 
-### [featuresextraction](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/featuresextraction)
+### [featuresextraction](https://github.com/lorenzomagazzini/meg-trial-classification/tree/master/trialfeatures/featuresextraction)
 
-Functions for extracting trial features. A more detailed description is included in each function's help. All functions support the sliding-window approach [described above](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#the-sliding-window-approach).
+Functions for extracting trial features. A more detailed description is included in each function's help. All functions support the sliding-window approach [described above](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Features-extraction#the-sliding-window-approach).
 
 **Feature extraction functions:**
 * `extract_trialfeatures`. Calls the individual feature-extraction functions included in this list (below) and returns the resulting summary metrics (features) in separate fields of a Matlab structure.
@@ -109,7 +109,7 @@ Functions for extracting trial features. A more detailed description is included
 
 ---
 
-### [plotting](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/plotting)
+### [plotting](https://github.com/lorenzomagazzini/meg-trial-classification/tree/master/trialfeatures/plotting)
 
 Functions for visualising trial features. A more detailed description is included in each function's help.
 
@@ -122,17 +122,17 @@ Functions for visualising trial features. A more detailed description is include
 
 ---
 
-### [slidingwindow](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/slidingwindow)
+### [slidingwindow](https://github.com/lorenzomagazzini/meg-trial-classification/tree/master/trialfeatures/slidingwindow)
 
-Functions and scripts implementing the sliding-window approach [described above](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#the-sliding-window-approach).
+Functions and scripts implementing the sliding-window approach [described above](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Features-extraction#the-sliding-window-approach).
 
 **Sliding window functions:**
-* `extract_trialfeatures_sw`. Calls the individual [feature-extraction functions](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features-extraction#featuresextraction) using the sliding-window approach.
+* `extract_trialfeatures_sw`. Calls the individual [feature-extraction functions](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Features-extraction#featuresextraction) using the sliding-window approach.
 * `calculate_sliding_window_metric`. Called by `extract_trialfeatures_sw`. Wraps around the individual feature-extraction functions using the sliding-window approach.
 
 ---
 
-### [workinprogress](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/workinprogress)
+### [workinprogress](https://github.com/lorenzomagazzini/meg-trial-classification/tree/master/trialfeatures/workinprogress)
 
 Mostly messy, incomplete or inefficient code which for some reason is worth keeping and doesn't make it into the "deprecated" directory.
 
@@ -147,6 +147,6 @@ Mostly messy, incomplete or inefficient code which for some reason is worth keep
 
 ---
 
-### [deprecated](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/tree/master/trialfeatures/deprecated)
+### [deprecated](https://github.com/lorenzomagazzini/meg-trial-classification/tree/master/trialfeatures/deprecated)
 
 Ignored directory.
