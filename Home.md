@@ -4,7 +4,7 @@ The code contained within this repository is a project to extract informative su
 
 The pipeline currently includes 2 stages:
 
-1. [Features extraction](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Features%20extraction)
-2. [Classification](https://gitlab.cubric.cf.ac.uk/c1465333/Trial-classification/wikis/Trial%20classification)
+1. [Features extraction](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Features-extraction)
+2. [Classification](https://github.com/lorenzomagazzini/meg-trial-classification/wiki/Trial-classification)
 
-The code requires the [Fieldtrip toolbox](http://www.fieldtriptoolbox.org/) and was last tested with FieldTrip version [20180630](ftp://ftp.fieldtriptoolbox.org/pub/fieldtrip/) in MATLAB R2015a.
+The code requires the [Fieldtrip toolbox](http://www.fieldtriptoolbox.org/) and was last tested with [FieldTrip version](ftp://ftp.fieldtriptoolbox.org/pub/fieldtrip/) **20180630** in [MATLAB](https://www.mathworks.com/) **R2015a**.
