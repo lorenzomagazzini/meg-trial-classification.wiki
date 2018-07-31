@@ -67,6 +67,6 @@ In these scripts, a classifier is run with the full feature set and the feature 
 # Example outputs
 
 Confusion matrices obtained using different feature sets (data from 20 subjects, 5-fold cross-validation, sliding-window features): 
-![kfold_sw_conmat](/uploads/021c9b540c0dd84bda60c6381d1b8696/kfold_sw_conmat.jpg)
+![kfold_sw_conmat](https://raw.githubusercontent.com/lorenzomagazzini/meg-trial-classification/master/trialclassification/kfold_sw_conmat.jpg)
 
 
